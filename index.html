@@ -1,0 +1,451 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تطبيق التعلم التفاعلي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2D3748;
+      --secondary: #4A5568;
+      --accent: #F56565;
+      --light: #E2E8F0;
+      --dark: #1A202C;
+      --card-bg: #EDF2F7;
+      --header-bg: #2D3748;
+      --footer-bg: #2D3748;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+      color: var(--light);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .app {
+      max-width: 1200px;
+      margin: 20px auto;
+      background-color: rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(to right, var(--header-bg), var(--secondary));
+      padding: 20px;
+      border-radius: 15px;
+      margin-bottom: 25px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+      opacity: 0.3;
+    }
+
+    .character {
+      text-align: center;
+      z-index: 1;
+      transition: transform 0.3s;
+    }
+    
+    .character:hover {
+      transform: scale(1.05);
+    }
+
+    .avatar {
+      font-size: 60px;
+      filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.2));
+    }
+
+    .name {
+      font-weight: bold;
+      font-size: 20px;
+      margin-top: 8px;
+      color: var(--light);
+    }
+
+    .title {
+      text-align: center;
+      z-index: 1;
+    }
+
+    .title h1 {
+      font-size: 32px;
+      margin: 0;
+      color: var(--light);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .title p {
+      font-size: 18px;
+      margin-top: 8px;
+      color: var(--light);
+      opacity: 0.9;
+    }
+
+    .voice-selector {
+      text-align: center;
+      margin: 25px 0;
+      padding: 15px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+    }
+    
+    .voice-selector label {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .voice-selector button {
+      background: linear-gradient(to bottom, var(--secondary), var(--primary));
+      border: none;
+      padding: 12px 25px;
+      margin: 5px;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s;
+      color: white;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .voice-selector button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+      background: linear-gradient(to bottom, var(--accent), #E53E3E);
+    }
+    
+    .voice-selector button:active {
+      transform: translateY(0);
+    }
+
+    .section {
+      margin-bottom: 35px;
+    }
+
+    .section h2 {
+      font-size: 26px;
+      color: var(--light);
+      margin-bottom: 20px;
+      text-align: center;
+      position: relative;
+      padding-bottom: 10px;
+    }
+    
+    .section h2::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      right: 50%;
+      transform: translateX(50%);
+      width: 80px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: linear-gradient(145deg, var(--card-bg), #e2e8f0);
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      color: var(--dark);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(to right, var(--accent), #E53E3E);
+    }
+
+    .card:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .letter, .number {
+      font-size: 36px;
+      font-weight: bold;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .emoji {
+      font-size: 50px;
+      margin: 15px 0;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.1));
+    }
+
+    .word, .word-ar {
+      font-size: 18px;
+      margin: 8px 0;
+      font-weight: 600;
+    }
+    
+    .word-ar {
+      color: var(--secondary);
+    }
+
+    .play-buttons {
+      display: flex;
+      justify-content: center;
+      margin-top: 15px;
+    }
+
+    .play-buttons button {
+      background: linear-gradient(to bottom, var(--secondary), var(--primary));
+      border: none;
+      padding: 10px 15px;
+      margin: 0 5px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s;
+      color: white;
+      box-shadow: 0 3px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .play-buttons button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 8px rgba(0, 0, 0, 0.15);
+      background: linear-gradient(to bottom, var(--accent), #E53E3E);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 25px;
+      background: var(--footer-bg);
+      border-radius: 15px;
+      font-size: 18px;
+      color: var(--light);
+      margin-top: 30px;
+    }
+    
+    .footer p {
+      margin: 8px 0;
+    }
+    
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .character {
+        margin: 15px 0;
+      }
+      
+      .grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      }
+      
+      .title h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
+
+  <script>
+    let selectedVoiceGender = 'female';
+
+    function speak(text, lang = 'en-US') {
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = lang;
+
+      const voices = speechSynthesis.getVoices();
+      const filtered = voices.filter(v =>
+        v.lang.startsWith(lang) &&
+        (selectedVoiceGender === 'female'
+          ? v.name.toLowerCase().includes('female') || v.name.toLowerCase().includes('zira')
+          : v.name.toLowerCase().includes('male') || v.name.toLowerCase().includes('david'))
+      );
+
+      if (filtered.length > 0) {
+        utterance.voice = filtered[0];
+      }
+
+      speechSynthesis.speak(utterance);
+    }
+
+    function setVoiceGender(gender) {
+      selectedVoiceGender = gender;
+      
+      // إضافة تأثير مرئي عند التحديد
+      const buttons = document.querySelectorAll('.voice-selector button');
+      buttons.forEach(btn => {
+        btn.style.background = 'linear-gradient(to bottom, var(--secondary), var(--primary))';
+      });
+      
+      const selectedBtn = document.querySelector(`.voice-selector button[onclick="setVoiceGender('${gender}')"]`);
+      selectedBtn.style.background = 'linear-gradient(to bottom, var(--accent), #E53E3E)';
+    }
+
+    window.speechSynthesis.onvoiceschanged = () => {
+      speechSynthesis.getVoices();
+    };
+  </script>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="character salma">
+        <div class="avatar">👧</div>
+        <div class="name">سلمى</div>
+      </div>
+      <div class="title">
+        <h1>🎓 تطبيق التعلم التفاعلي 🌟</h1>
+        <p>تعلم الحروف والأرقام مع سلمى ويوسف!</p>
+      </div>
+      <div class="character yusuf">
+        <div class="avatar">👦</div>
+        <div class="name">يوسف</div>
+      </div>
+    </header>
+
+    <div class="voice-selector">
+      <label>اختر نوع الصوت:</label>
+      <button onclick="setVoiceGender('female')">أنثى 👩</button>
+      <button onclick="setVoiceGender('male')">ذكر 👨</button>
+    </div>
+
+    <section class="section">
+      <h2>🌈 تعلم الحروف الإنجليزية</h2>
+      <div id="alphabet-grid" class="grid"></div>
+    </section>
+
+    <section class="section">
+      <h2>🔢 تعلم الأرقام</h2>
+      <div id="numbers-grid" class="grid"></div>
+    </section>
+
+    <footer class="footer">
+      <p>صُمم بحب لسلمى ويوسف 💖</p>
+      <p>تطبيق تعليمي تفاعلي للأطفال</p>
+    </footer>
+  </div>
+
+  <script>
+    const alphabetData = [
+      { letter: 'A', word: 'Apple', arabic: 'تفاحة', emoji: '🍎' },
+      { letter: 'B', word: 'Ball', arabic: 'كرة', emoji: '⚽' },
+      { letter: 'C', word: 'Cat', arabic: 'قطة', emoji: '🐱' },
+      { letter: 'D', word: 'Dog', arabic: 'كلب', emoji: '🐶' },
+      { letter: 'E', word: 'Elephant', arabic: 'فيل', emoji: '🐘' },
+      { letter: 'F', word: 'Fish', arabic: 'سمكة', emoji: '🐠' },
+      { letter: 'G', word: 'Grapes', arabic: 'عنب', emoji: '🍇' },
+      { letter: 'H', word: 'House', arabic: 'بيت', emoji: '🏠' },
+      { letter: 'I', word: 'Ice', arabic: 'ثلج', emoji: '🧊' },
+      { letter: 'J', word: 'Juice', arabic: 'عصير', emoji: '🧃' },
+      { letter: 'K', word: 'Key', arabic: 'مفتاح', emoji: '🔑' },
+      { letter: 'L', word: 'Lion', arabic: 'أسد', emoji: '🦁' },
+      { letter: 'M', word: 'Moon', arabic: 'قمر', emoji: '🌙' },
+      { letter: 'N', word: 'Nest', arabic: 'عش', emoji: '🪺' },
+      { letter: 'O', word: 'Orange', arabic: 'برتقالة', emoji: '🍊' },
+      { letter: 'P', word: 'Penguin', arabic: 'بطريق', emoji: '🐧' },
+      { letter: 'Q', word: 'Queen', arabic: 'ملكة', emoji: '👑' },
+      { letter: 'R', word: 'Rainbow', arabic: 'قوس قزح', emoji: '🌈' },
+      { letter: 'S', word: 'Star', arabic: 'نجمة', emoji: '⭐' },
+      { letter: 'T', word: 'Tree', arabic: 'شجرة', emoji: '🌳' },
+      { letter: 'U', word: 'Umbrella', arabic: 'مظلة', emoji: '☂️' },
+      { letter: 'V', word: 'Violin', arabic: 'كمان', emoji: '🎻' },
+      { letter: 'W', word: 'Whale', arabic: 'حوت', emoji: '🐋' },
+      { letter: 'X', word: 'X-ray', arabic: 'أشعة', emoji: '🩻' },
+      { letter: 'Y', word: 'Yo-yo', arabic: 'يويو', emoji: '🪀' },
+      { letter: 'Z', word: 'Zebra', arabic: 'حمار وحشي', emoji: '🦓' }
+    ];
+
+    const numbersData = [
+      { number: 1, word: 'One', arabic: 'واحد', emoji: '1️⃣' },
+      { number: 2, word: 'Two', arabic: 'اثنان', emoji: '2️⃣' },
+      { number: 3, word: 'Three', arabic: 'ثلاثة', emoji: '3️⃣' },
+      { number: 4, word: 'Four', arabic: 'أربعة', emoji: '4️⃣' },
+      { number: 5, word: 'Five', arabic: 'خمسة', emoji: '5️⃣' },
+      { number: 6, word: 'Six', arabic: 'ستة', emoji: '6️⃣' },
+      { number: 7, word: 'Seven', arabic: 'سبعة', emoji: '7️⃣' },
+      { number: 8, word: 'Eight', arabic: 'ثمانية', emoji: '8️⃣' },
+      { number: 9, word: 'Nine', arabic: 'تسعة', emoji: '9️⃣' },
+      { number: 10, word: 'Ten', arabic: 'عشرة', emoji: '🔟' }
+    ];
+
+    const alphabetGrid = document.getElementById('alphabet-grid');
+    const numbersGrid = document.getElementById('numbers-grid');
+
+    alphabetData.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="letter">${item.letter}</div>
+        <div class="emoji">${item.emoji}</div>
+        <div class="word">${item.word}</div>
+        <div class="word-ar">${item.arabic}</div>
+        <div class="play-buttons">
+          <button onclick="speak('${item.word}', 'en-US')">🇬🇧</button>
+          <button onclick="speak('${item.arabic}', 'ar-EG')">🇪🇬</button>
+        </div>
+      `;
+      alphabetGrid.appendChild(card);
+    });
+
+    numbersData.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="number">${item.number}</div>
+        <div class="emoji">${item.emoji}</div>
+        <div class="word">${item.word}</div>
+        <div class="word-ar">${item.arabic}</div>
+        <div class="play-buttons">
+          <button onclick="speak('${item.word}', 'en-US')">🇬🇧</button>
+          <button onclick="speak('${item.arabic}', 'ar-EG')">🇪🇬</button>
+        </div>
+      `;
+      numbersGrid.appendChild(card);
+    });
+    
+    // تحديد الزر الافتراضي عند التحميل
+    document.addEventListener('DOMContentLoaded', function() {
+      setVoiceGender('female');
+    });
+  </script>
+</body>
+</html>
